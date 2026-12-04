@@ -2,109 +2,228 @@
 <html lang="it">
 
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Creative Otaku Lab</title>
 <link rel="icon" href="marino1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 
-/* ----- BASE ----- */
+/* ----- VARIABILI & BASE ----- */
+:root {
+    --sky-top: #9be0fa;
+    --sky-bottom: #6ec4eb;
+    --navy: #0d3b66;
+    --navy-dark: #082744;
+    --teal: #1abc9c;
+    --teal-hover: #149b80;
+    --whatsapp: #1fa855;
+    --whatsapp-hover: #178743;
+    --card-bg: rgba(255, 255, 255, 0.35);
+    --card-border: rgba(255, 255, 255, 0.55);
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    padding: 0;
+    padding: 30px 16px 45px;
+    min-height: 100vh;
     font-family: 'Poppins', sans-serif;
-    background-color: #87CEEB;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
     text-align: center;
-    color: #0d3b66;
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ----- CONTENITORE PRINCIPALE ----- */
+.page-shell {
+    width: 100%;
+    max-width: 780px;
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    padding: 36px 24px 32px;
+    box-shadow: 0 18px 40px rgba(13, 59, 102, 0.14);
 }
 
 /* ----- HEADER ----- */
 h1 {
-    font-size: 2.8em;
-    margin: 25px 10px 10px;
+    font-size: 2.7em;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin: 0 10px 8px;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     flex-wrap: wrap;
+    color: var(--navy-dark);
 }
 
 h1 img {
-    height: 1.8em;
+    height: 1.55em;
+    width: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(13, 59, 102, 0.15);
 }
 
 h2 {
-    font-size: 1.6em;
-    margin-top: 0;
-    opacity: 0.9;
+    font-size: 1.35em;
+    font-weight: 600;
+    margin: 0 auto 28px;
+    opacity: 0.92;
+    max-width: 520px;
 }
 
 /* ----- BUTTON GRID ----- */
 .button-container {
-    margin-top: 25px;
+    margin-top: 10px;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 14px;
 }
 
 /* ----- MODERN BUTTON ----- */
 .btn {
-    padding: 12px 25px;
-    background: #0d3b66;
-    color: white;
+    padding: 13px 24px;
+    background: var(--navy);
+    color: #ffffff;
     text-decoration: none;
     font-weight: 600;
-    border-radius: 12px;
-    transition: 0.25s ease-in-out;
-    display: inline-block;
-    min-width: 180px;
+    font-size: 0.98em;
+    border-radius: 14px;
+    transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 175px;
+    box-shadow: 0 6px 14px rgba(13, 59, 102, 0.18);
 }
 
 .btn:hover {
-    background: #1abc9c;
-    transform: translateY(-2px);
+    background: var(--teal);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(13, 59, 102, 0.22);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* ----- WHATSAPP BUTTON ----- */
+.btn-whatsapp {
+    background: var(--whatsapp);
+    box-shadow: 0 6px 16px rgba(31, 168, 85, 0.28);
+}
+
+.btn-whatsapp:hover {
+    background: var(--whatsapp-hover);
+    box-shadow: 0 10px 22px rgba(31, 168, 85, 0.36);
 }
 
 /* ----- PROFILE IMAGE ----- */
-.circle-img {
+.profile-link {
+    display: inline-block;
+    margin-top: 32px;
     border-radius: 50%;
-    width: 240px;
-    max-width: 70%;
-    margin-top: 35px;
-    border: 3px solid #0d3b66;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: transform 0.28s ease;
 }
 
-/* ----- FOOTER LINK ----- */
+.profile-link:hover {
+    transform: scale(1.04);
+}
+
+.circle-img {
+    border-radius: 50%;
+    width: 210px;
+    height: 210px;
+    object-fit: cover;
+    max-width: 68vw;
+    max-height: 68vw;
+    border: 4px solid #ffffff;
+    box-shadow: 0 10px 24px rgba(13, 59, 102, 0.22);
+    display: block;
+}
+
+/* ----- DIVIDER & FOOTER LINK ----- */
+.divider {
+    margin: 30px auto 22px;
+    width: 75%;
+    height: 1px;
+    border: none;
+    background: linear-gradient(90deg, transparent, rgba(13, 59, 102, 0.28), transparent);
+}
+
 .modern-link {
-    font-size: 1.4em;
-    color: #0d3b66;
+    font-size: 1.2em;
+    color: var(--navy-dark);
     text-decoration: none;
-    font-weight: bold;
-    display: inline-block;
-    margin: 25px 0 35px;
-    transition: 0.25s ease-in-out;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    transition: color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
 }
 
 .modern-link:hover {
-    color: #1abc9c;
-    transform: scale(1.05);
+    color: var(--teal-hover);
+    background: rgba(255, 255, 255, 0.45);
+    transform: translateY(-2px);
 }
 
 /* ----- RESPONSIVE ----- */
 @media (max-width: 600px) {
-    h1 { font-size: 2.2em; }
-    h1 img { height: 1.4em; }
-    h2 { font-size: 1.25em; }
+    body {
+        padding: 18px 12px 32px;
+    }
+
+    .page-shell {
+        padding: 26px 16px 24px;
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 2em;
+        gap: 10px;
+    }
+
+    h1 img {
+        height: 1.4em;
+    }
+
+    h2 {
+        font-size: 1.12em;
+        margin-bottom: 22px;
+    }
 
     .btn {
-        min-width: 70%;
-        font-size: 1em;
+        width: 100%;
+        max-width: 300px;
+        font-size: 0.98em;
+    }
+
+    .circle-img {
+        width: 180px;
+        height: 180px;
     }
 
     .modern-link {
-        font-size: 1.2em;
+        font-size: 1.08em;
     }
 }
 
@@ -113,36 +232,38 @@ h2 {
 
 <body>
 
-<h1>
-  <img src="marino1.png" alt="logo">
-  CREATIVE OTAKU LAB
-</h1>
+<main class="page-shell">
+    <h1>
+      <img src="marino1.png" alt="Logo Creative Otaku Lab">
+      <span>CREATIVE OTAKU LAB</span>
+    </h1>
 
-<h2>Rendi i tuoi sogni tangibili</h2>
+    <h2>Rendi i tuoi sogni tangibili</h2>
 
-<!-- BOTTONI -->
-<div class="button-container">
-  <a href="creative1.html" class="btn">Chi siamo</a>
-  <a href="prodotti.html" class="btn">I nostri prodotti</a>
-  <a href="scuse.html" class="btn">I mercatini</a>
-  <a href="creative2.html" class="btn">Galleria</a>
-  <a href="game.html" class="btn">Gioca con noi</a>
-</div>
+    <!-- BOTTONI -->
+    <nav class="button-container" aria-label="Navigazione principale">
+      <a href="creative1.html" class="btn">Chi siamo</a>
+      <a href="prodotti.html" class="btn">I nostri prodotti</a>
+      <a href="scuse.html" class="btn">I mercatini</a>
+      <a href="creative2.html" class="btn">Galleria</a>
+      <a href="game.html" class="btn">Gioca con noi</a>
+      <a href="https://wa.me/3930465884" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+        Chatta su WhatsApp
+      </a>
+    </nav>
 
-<!-- IMMAGINE -->
+    <!-- IMMAGINE -->
+    <a href="popo.jpg" target="_blank" rel="noopener noreferrer" class="profile-link" title="Apri immagine ingrandita">
+        <img src="popo.jpg" alt="Immagine profilo Creative Otaku Lab" class="circle-img">
+    </a>
 
-<a href="popo.jpg" target="_blank">
-    <img src="popo.jpg" class="circle-img">
-</a>
-<!-- LINEA E VINTED -->
-<hr style="margin: 35px auto; width: 80%; border: 1px solid rgba(0,0,0,0.2);">
+    <!-- LINEA E VINTED -->
+    <hr class="divider">
 
-<a href="https://www.vinted.it/member/122779294" target="_blank" class="modern-link">
-  Cercaci su VINTED
-</a>
+    <a href="https://www.vinted.it/member/122779294" target="_blank" rel="noopener noreferrer" class="modern-link">
+      Cercaci su Vinted &rarr;
+    </a>
+</main>
 
 </body>
 </html>
-
-
-
